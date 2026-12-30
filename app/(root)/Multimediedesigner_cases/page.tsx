@@ -1,26 +1,28 @@
-import { FetchOne } from '@/utils/supabase/connections/FetchOne';
+import { FetchEducation } from '@/utils/supabase/connections/fetchEducation';
+
 import Link from 'next/link';
 
 const page = async() => {
-  const data = await FetchOne('Uddannelser','Uddannelse', 'Multimediedesigner')
+  const data = await FetchEducation('Multimediedesigner')
+  console.log(data)
   return (
     <section className='container-col test mobiletest pb-7.5'>
       <h1>Multimediedesigner cases</h1>
       <p className='mb-[2.5%]'>Cases vist herunder blev alle lavet under min multimedie designer uddannelse på IBA</p>
-      {data.Cases.map((semester:any)=>(
-        <section key={semester.Title} className='flex flex-row max-md:flex-col'>
+      {data.EDUCATION_YEARS.map((semester)=>(
+        <section key={semester.title} className='flex flex-row max-md:flex-col'>
           <div className='flex flex-wrap content-start flex-col p-2.5 w-[50%] max-md:w-[95%]'>
-            <h1>{semester.Title}</h1>
-            <p className='w-[95%]'>{semester.Text}</p>
+              <h1>{semester.title}</h1>
+              <p className='w-[95%]'>{semester.description}</p>
           </div>
           <div className='p-2.5 w-[50%] flex flex-wrap content-start flex-col'>
             <h5>Cases</h5>
             <ul className='ulLink'>
-              {semester?.cases?.map((item:any)=>(
-                <li key={item} className='ml-10'>
+              {semester.PROJECTS.map((project)=>(
+                <li key={project.title} className='ml-10'>
                   <Link className='hover:liHover'
-                    href={`/Multimediedesigner_cases/${item}`}>
-                    <span >{item}</span>
+                    href={`/Multimediedesigner_cases/${project.slug}`}>
+                    <span >{project.title}</span>
                   </Link>
                 </li>
               ))}
@@ -31,5 +33,4 @@ const page = async() => {
     </section>
   )
 }
-
 export default page

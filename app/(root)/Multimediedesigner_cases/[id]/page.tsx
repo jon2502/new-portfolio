@@ -1,14 +1,13 @@
 
 import ComponentSelctor from '@/components/ComponentSelctor';
-import { FetchOne } from '@/utils/supabase/connections/FetchOne';
+import { FetchOneProject } from '@/utils/supabase/connections/fetchOneProject';
 import Image from 'next/image';
 import Link from 'next/link';
 
 const page =  async ({params}: {params: Promise<{ id:string }>}) => {
   const {id} = await params
-  const title = decodeURIComponent(id);
-  const data = await FetchOne('Multimediedesigner cases','Titel', title)
-  return (
+  const data = await FetchOneProject(id)
+  /*return (
     <>
     <section className='container-col test mobiletest pb-7.5'>
       <h1>{data.Titel}</h1>
@@ -43,7 +42,7 @@ const page =  async ({params}: {params: Promise<{ id:string }>}) => {
       </div>
     </section>
     </>
-  )
+  )*/
 }
 
 export default page
