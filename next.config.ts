@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: false,
+  },
    images: {
     remotePatterns: [
       {
@@ -9,6 +12,7 @@ const nextConfig: NextConfig = {
       }
     ]
   },
+    agentRules: false,
 };
 
 export default nextConfig;
